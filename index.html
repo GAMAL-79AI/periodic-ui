@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic UI</title>
+<meta name="claude:search" content="An interactive periodic table where every chemical element is a complete design system. Click an element and the whole page re-themes with its palette, font pair, corners, shadows and texture, all derived from the element's real properties. Copy the theme as CSS variables, Tailwind or shadcn/ui tokens. A theme generator and design token tool.">
+<meta name="description" content="Every element is a design system. Pick one of 118 elements and copy its palette, type pair, corners and shadows as CSS, Tailwind or shadcn/ui tokens.">
+<meta name="theme-color" content="#140f04">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#Au" aria-label="Periodic UI, back to gold">
+    <span class="brand-mark" aria-hidden="true"><b>Pu</b><i>UI</i></span>
+    <span class="brand-name">Periodic UI</span>
+  </a>
+  <nav class="controls" aria-label="Theme controls">
+    <div class="seg" role="group" aria-label="Colour mode">
+      <button type="button" data-mode="native" aria-pressed="true">Native</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+    <button type="button" class="btn ghost" id="random" title="Random element (R)">Random</button>
+    <button type="button" class="btn" id="play" aria-pressed="false" title="Play through the table (Space)">Play</button>
+    <a class="btn ghost" id="repo" href="https://github.com/" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-live="polite">
+    <div class="big-tile" id="bigTile">
+      <span class="bt-z" id="btZ">79</span>
+      <span class="bt-mass" id="btMass">196.97</span>
+      <span class="bt-sym" id="btSym">Au</span>
+      <span class="bt-name" id="btName">Gold</span>
+    </div>
+    <div class="hero-copy">
+      <p class="kicker" id="kicker">Element 79 · Transition metal</p>
+      <h1 id="headline">Gold is a design system.</h1>
+      <p class="traits" id="traits"></p>
+      <p class="lead">Every element's colour, electronegativity, state and place in the table decide its palette, type pair, corners and shadows. Pick one and copy it as CSS, Tailwind or shadcn/ui tokens.</p>
+      <div class="cta">
+        <button type="button" class="btn primary" id="copyHero">Copy this theme</button>
+        <button type="button" class="btn secondary" id="next">Next element</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-band" aria-label="Periodic table">
+    <div class="scroll table-scroll">
+      <div class="ptable" id="ptable"></div>
+    </div>
+    <p class="hint">Arrow keys move through the table. Space plays it like a slideshow. Every square is its own theme.</p>
+  </section>
+
+  <section class="specimen" aria-label="Theme specimen">
+    <article class="panel type-panel">
+      <h2>Type</h2>
+      <div class="aa" id="aa">Aa</div>
+      <dl class="fontlist">
+        <div><dt>Display</dt><dd id="fDisplay"></dd></div>
+        <div><dt>Body</dt><dd id="fBody"></dd></div>
+        <div><dt>Code</dt><dd id="fMono"></dd></div>
+      </dl>
+      <p class="sample-h" id="sampleH">Built from the table</p>
+      <p class="sample-p" id="sampleP"></p>
+      <code class="sample-c" id="sampleC"></code>
+    </article>
+
+    <article class="panel palette-panel">
+      <h2>Colour</h2>
+      <div class="swatches" id="swatches"></div>
+      <p class="small">Tap a swatch to copy its hex. Every pair is checked for readable contrast.</p>
+    </article>
+
+    <article class="panel ui-panel" aria-label="Sample interface">
+      <div class="ui-head">
+        <h2>Traffic sources</h2>
+        <span class="badge">Live</span>
+      </div>
+      <p class="small">Sample data for the preview</p>
+      <div class="bars" id="bars"></div>
+      <label class="field"><span>Email for the weekly report</span><input type="email" placeholder="you@studio.com" autocomplete="off"></label>
+      <label class="switch"><input type="checkbox" checked><span class="track"><span class="thumb"></span></span><span>Send on Mondays</span></label>
+      <div class="btnrow">
+        <button type="button" class="btn primary">Save</button>
+        <button type="button" class="btn secondary">Preview</button>
+        <button type="button" class="btn outline">Cancel</button>
+        <button type="button" class="btn danger">Delete</button>
+      </div>
+      <div class="alert"><b>Heads up.</b> <span>This card is drawn with the theme you are about to copy.</span></div>
+    </article>
+
+    <article class="panel why-panel">
+      <h2>Why it looks like this</h2>
+      <table class="why" id="why"><tbody></tbody></table>
+    </article>
+  </section>
+
+  <section class="export" aria-label="Export">
+    <div class="export-head">
+      <h2>Copy <span id="exName">Gold</span></h2>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <div class="codebox">
+      <div class="codebar">
+        <span id="exFile">theme.css</span>
+        <span class="codebtns">
+          <button type="button" class="btn ghost" id="download">Download</button>
+          <button type="button" class="btn primary" id="copyCode">Copy</button>
+        </span>
+      </div>
+      <pre class="scroll"><code id="code"></code></pre>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Made by <a id="credit" href="https://x.com/GAMAL79AI" rel="noopener">79 Elements</a>. Gold is element 79.</p>
+  <p>Open source under the MIT licence. Colours follow the Jmol convention, with real colours for a few visibly coloured elements.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="elements.js"></script>
+<script src="theme.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

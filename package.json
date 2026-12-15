@@ -1,0 +1,12 @@
+{
+  "name": "periodic-ui",
+  "version": "1.0.0",
+  "description": "Every element is a design system. An interactive periodic table that exports CSS, Tailwind and shadcn/ui themes.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node test.mjs"
+  },
+  "keywords": ["design-system", "theme-generator", "tailwind", "shadcn", "css-variables", "design-tokens", "periodic-table"]
+}
